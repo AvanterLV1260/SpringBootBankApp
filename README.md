@@ -11,25 +11,26 @@ Start the project in BankingApplication class.
 
 ## pom.xml
 
-- spring-boot-starter-parent manages the versions of the Spring Boot libraries
-- spring-boot-starter-webmvc is needed so the project starts a local server, in this case on port 8080,
+spring-boot-starter-parent manages the versions of the Spring Boot libraries
+spring-boot-starter-webmvc is needed so the project starts a local server, in this case on port 8080,
 which allows me to make REST APIs
-- spring-boot-starter-validation is needed so it validates data when there is input and so it can show the issue in the
+spring-boot-starter-validation is needed so it validates data when there is input and so it can show the issue in the
 response
-- lombok is needed so the code looks cleaner, so there is less boilerplate code
-- spring-boot-starter-webmvc-test is needed for tests outside the main project
-- spring-boot-maven-plugin packs the entire project in one .jar file
-- maven-compiler-plugin is needed so the project works with lombok
+lombok is needed so the code looks cleaner, so there is less boilerplate code
+spring-boot-starter-webmvc-test is needed for tests outside the main project
+spring-boot-maven-plugin packs the entire project in one .jar file
+maven-compiler-plugin is needed so the project works with lombok
 
 
 ## Packages
 
 I made the packages so it is easier to understand where everything stands.
 
-- model - it holds the classes that describe the data (Account, Role, Transaction,
+model - it holds the classes that describe the data (Account, Role, Transaction,
 TransactionType, User)
-- service - it holds services - rules that the program must follow.
-- exception - holds all the custom errors.
+service - it holds services - rules that the program must follow.
+exception - holds all the custom errors.
+dto - holds the classes that carry data between the client and the server.
 
 
 ## Design decisions
@@ -48,7 +49,17 @@ By default an account can not have an id before it is given one.
 
 Transaction saves only the accountId, because only the number is needed, so unnecessary data is not leaked.
 
+DTOs are used so the user can not add any amount of money to their own account.
+
 ## Progress
 
-So far I have defined the main domain models, and written the logic of the service package.
-Need to do- REST API endpoints, Create DTOs, and add basic validation to everything.
+Done - models, services and DTOs.
+Need to do - endpoints and validation.
+
+## Flags
+
+Ids are numbers in order (Long) (1, 2, 3), so someone can guess the id of another account. 
+There is no authorization, so anyone can see any account and send money from it.
+Deposit is not in the slides, but without it every account has 0 and a transfer can not work.
+Deposit does not save a transaction, so it is not shown in the account transactions.
+
