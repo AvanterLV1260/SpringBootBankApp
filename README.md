@@ -14,8 +14,6 @@ Start the project in BankingApplication class.
 spring-boot-starter-parent manages the versions of the Spring Boot libraries
 spring-boot-starter-webmvc is needed so the project starts a local server, in this case on port 8080,
 which allows me to make REST APIs
-spring-boot-starter-validation is needed so it validates data when there is input and so it can show the issue in the
-response
 lombok is needed so the code looks cleaner, so there is less boilerplate code
 spring-boot-starter-webmvc-test is needed for tests outside the main project
 spring-boot-maven-plugin packs the entire project in one .jar file
