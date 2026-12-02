@@ -21,13 +21,7 @@ public class TransferService {
     private Long nextTransactionId = 1L;
 
     public void transfer(Long fromId, Long toId, BigDecimal amount, String note) {
-        if (amount.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("Amount must be greater than zero");
-        }
-        if (fromId.equals(toId)) {
-            throw new IllegalArgumentException("Cannot transfer to the same account");
-        }
-
+        validateTransfer(fromId, toId, amount);
         Account from = accountService.findById(fromId);
         Account to = accountService.findById(toId);
 
@@ -41,6 +35,15 @@ public class TransferService {
         LocalDateTime now = LocalDateTime.now();
         transactions.add(new Transaction(nextTransactionId++, fromId, TransactionType.TRANSFER_OUT, amount, now, note));
         transactions.add(new Transaction(nextTransactionId++, toId, TransactionType.TRANSFER_IN, amount, now, note));
+    }
+
+    private void validateTransfer(Long fromId, Long toId, BigDecimal amount) {
+        if (amount.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Amount must be greater than zero");
+        }
+        if (fromId.equals(toId)) {
+            throw new IllegalArgumentException("Cannot transfer to the same account");
+        }
     }
 
     public List<Transaction> findByAccountId(Long accountId) {
