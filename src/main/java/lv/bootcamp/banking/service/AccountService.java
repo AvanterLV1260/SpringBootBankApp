@@ -5,9 +5,7 @@ import lv.bootcamp.banking.model.Account;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 @Service
@@ -23,9 +21,6 @@ public class AccountService {
         return account;
     }
 
-    public List<Account> findAll() {
-        return new ArrayList<>(accounts.values());
-    }
 
     public Account findById(Long id) {
         Account account = accounts.get(id);
