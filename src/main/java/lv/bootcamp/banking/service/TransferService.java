@@ -1,6 +1,7 @@
 package lv.bootcamp.banking.service;
 
 import lombok.RequiredArgsConstructor;
+import lv.bootcamp.banking.exception.InsufficientFundsException;
 import lv.bootcamp.banking.model.Account;
 import lv.bootcamp.banking.model.Transaction;
 import lv.bootcamp.banking.model.TransactionType;
@@ -31,7 +32,7 @@ public class TransferService {
         Account to = accountService.findById(toId);
 
         if (from.getBalance().compareTo(amount) < 0) {
-            throw new IllegalArgumentException("Insufficient funds");
+            throw new InsufficientFundsException (fromId);
         }
 
         from.setBalance(from.getBalance().subtract(amount));
