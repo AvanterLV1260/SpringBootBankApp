@@ -1,5 +1,6 @@
 package lv.bootcamp.banking.controller;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lv.bootcamp.banking.dto.AccountResponse;
 import lv.bootcamp.banking.dto.TransferRequest;
@@ -20,7 +21,7 @@ public class TransferController {
     private final AccountService accountService;
 
     @PostMapping
-    public AccountResponse transfer(@RequestBody TransferRequest request) {
+    public AccountResponse transfer(@Valid @RequestBody TransferRequest request) {
         transferService.transfer(request.getFromAccountId(), request.getToAccountId(), request.getAmount(),
                 request.getNote());
         Account from = accountService.findById(request.getFromAccountId());
