@@ -14,6 +14,8 @@ Start the project in BankingApplication class.
 spring-boot-starter-parent manages the versions of the Spring Boot libraries
 spring-boot-starter-webmvc is needed so the project starts a local server, in this case on port 8080,
 which allows me to make REST APIs
+spring-boot-starter-validation is needed so it validates data when there is input and so it can show the issue in the
+response
 lombok is needed so the code looks cleaner, so there is less boilerplate code
 spring-boot-starter-webmvc-test is needed for tests outside the main project
 spring-boot-maven-plugin packs the entire project in one .jar file
@@ -29,6 +31,7 @@ TransactionType, User)
 service - it holds services - rules that the program must follow.
 exception - holds all the custom errors.
 dto - holds the classes that carry data between the client and the server.
+controller - holds the classes that receive the requests and return JSON responses.
 
 
 ## Design decisions
@@ -49,10 +52,17 @@ Transaction saves only the accountId, because only the number is needed, so unne
 
 DTOs are used so the user can not add any amount of money to their own account.
 
+## Endpoints
+
+POST /account - create an account
+GET /account/{id} - get an account by id
+GET /account/{id}/transactions - list the transactions of an account
+POST /transfer - send money from one account to another
+POST /account/{id}/deposit - add money to an account (not in the slides, see Flags)
+
 ## Progress
 
-Done - models, services and DTOs.
-Need to do - endpoints and validation.
+Done - models, services, DTOs, endpoints and validation.
 
 ## Flags
 
@@ -60,4 +70,5 @@ Ids are numbers in order (Long) (1, 2, 3), so someone can guess the id of anothe
 There is no authorization, so anyone can see any account and send money from it.
 Deposit is not in the slides, but without it every account has 0 and a transfer can not work.
 Deposit does not save a transaction, so it is not shown in the account transactions.
+
 
