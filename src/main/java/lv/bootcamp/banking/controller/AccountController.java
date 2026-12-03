@@ -30,20 +30,20 @@ public class AccountController {
         Account account = accountService.createAccount(request.getOwnerName(), request.getIban());
         return new AccountResponse(account.getId(), account.getIban(), account.getOwnerName(), account.getBalance());
     }
-
     @GetMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
     public AccountResponse getAccount(@PathVariable Long id) {
         Account account = accountService.findById(id);
         return new AccountResponse(account.getId(), account.getIban(), account.getOwnerName(), account.getBalance());
     }
-
     @PostMapping("/{id}/deposit")
+    @ResponseStatus(HttpStatus.OK)
     public AccountResponse deposit(@PathVariable Long id, @Valid @RequestBody DepositRequest request) {
         Account account = accountService.deposit(id, request.getAmount());
         return new AccountResponse(account.getId(), account.getIban(), account.getOwnerName(), account.getBalance());
     }
-
     @GetMapping("/{id}/transactions")
+    @ResponseStatus(HttpStatus.OK)
     public List<TransactionResponse> getTransactions(@PathVariable Long id) {
         accountService.findById(id);
         List<Transaction> transactions = transferService.findByAccountId(id);

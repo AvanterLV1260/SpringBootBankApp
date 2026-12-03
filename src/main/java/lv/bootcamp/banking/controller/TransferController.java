@@ -7,10 +7,8 @@ import lv.bootcamp.banking.dto.TransferRequest;
 import lv.bootcamp.banking.model.Account;
 import lv.bootcamp.banking.service.AccountService;
 import lv.bootcamp.banking.service.TransferService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/transfer")
@@ -21,6 +19,7 @@ public class TransferController {
     private final AccountService accountService;
 
     @PostMapping
+    @ResponseStatus(HttpStatus.OK)
     public AccountResponse transfer(@Valid @RequestBody TransferRequest request) {
         transferService.transfer(request.getFromAccountId(), request.getToAccountId(), request.getAmount(),
                 request.getNote());
